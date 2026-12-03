@@ -1,0 +1,6 @@
+schema,table,index_name,columns,index_type,is_unique,is_primary,backs_constraint,constraint_name,index_size,index_scans,total_table_writes,usage_status,removal_candidate,reviewed_by,reviewed_date,decision,notes
+public,users,index_users_on_email,email,btree,true,false,true,users_email_key,2 MB,45210,120000,ACTIVE,no,,,keep,Backs unique constraint
+public,users,index_users_on_created_at,created_at,btree,false,false,false,,8 MB,0,120000,NEVER USED,yes,,,pending review,Zero scans since last stats reset
+public,orders,index_orders_on_status,status,btree,false,false,false,,512 kB,12,980000,LOW USAGE,yes,,,pending review,Low cardinality column — check if partial index would be better
+public,orders,index_orders_on_user_id,user_id,btree,false,false,true,fk_orders_users,4 MB,88000,980000,ACTIVE,no,,,keep,Backs FK constraint
+public,events,index_events_on_occurred_at,occurred_at,btree,false,false,false,,22 MB,350,5200000,ACTIVE,no,,,keep,Used heavily for time-range queries
