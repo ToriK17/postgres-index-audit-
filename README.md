@@ -14,7 +14,7 @@ Naturally, the temptation is to delete it.
 
 Unfortunately, PostgreSQL doesn't have a `DROP INDEX IF NOBODY WILL REGRET THIS` command.
 
-So I developed a methodology for answering a deceptively simple question:
+So I developed a methodology for answering this seemingly simple question:
 
 **Can we actually drop this index?**
 
@@ -41,7 +41,7 @@ The database gets a vote. So does the application.
 - A monitoring tool says it's unused.
 - There's another index with a suspiciously similar name.
 - Nobody remembers creating it.
-- You searched the codebase for five minutes and found nothing.
+- You grep-ed the codebase for five minutes and found nothing.
 - It's really big and you'd like the disk space back.
 - It hasn't caused a problem *yet*.
 
